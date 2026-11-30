@@ -1,7 +1,7 @@
 <pre>
 Welcome to Joel-dev-IMP.
 System Information:
-* <b>OS</b>: Fedora Linux 44 (GNU/Linux 7.3.5-200.fc44.x86_64)
+* <b>OS</b>: Fedora Linux 44 (GNU/Linux 7.3.6-200.fc44.x86_64)
 * <b>WM</b>: KWin
 
 This profile belongs to Joel.
@@ -53,33 +53,33 @@ memory D SELECT
 │        name        │ days_since_last_use │
 │      varchar       │        int64        │
 ├────────────────────┼─────────────────────┤
-│ C++                │                   0 │
-│ CSS                │                   0 │
-│ Git                │                   0 │
-│ Javascript         │                   0 │
-│ Markdown           │                   0 │
-│ Tailwind           │                   0 │
-│ Typescript         │                   0 │
-│ Visual Studio Code │                   0 │
-│ Python             │                   1 │
-│ Typst              │                   2 │
-│ Bash               │                   4 │
-│ Docker             │                   4 │
-│ Github Actions     │                   4 │
-│ HTML               │                   4 │
-│ Next.js            │                   4 │
-│ SQL                │                   4 │
-│ Figma              │                  23 │
-│ C                  │                  44 │
-│ LaTeX              │                  50 │
-│ GIMP               │                  57 │
-│ Java               │                  63 │
-│ IntelliJ Idea      │                  64 │
-│ OCaml              │                 470 │
+│ C++                │                   3 │
+│ Git                │                   3 │
+│ Typst              │                   3 │
+│ Visual Studio Code │                   3 │
+│ CSS                │                   4 │
+│ Javascript         │                   4 │
+│ Markdown           │                   4 │
+│ Tailwind           │                   4 │
+│ Typescript         │                   4 │
+│ Python             │                   5 │
+│ Bash               │                   8 │
+│ Docker             │                   8 │
+│ Github Actions     │                   8 │
+│ HTML               │                   8 │
+│ Next.js            │                   8 │
+│ SQL                │                   8 │
+│ Figma              │                  27 │
+│ C                  │                  48 │
+│ LaTeX              │                  54 │
+│ GIMP               │                  61 │
+│ Java               │                  67 │
+│ IntelliJ Idea      │                  68 │
+│ OCaml              │                 474 │
 └────────────────────┴─────────────────────┘
   23 rows                        2 columns
 memory D .exit
 Joel-dev-IMP@github:~$ <b>date '+%Y-%m-%d %H:00'</b>
-2026-11-26 19:00
+2026-11-30 14:00
 Joel-dev-IMP@github:~$ <b>exit</b>
 </pre>
