@@ -53,33 +53,33 @@ memory D SELECT
 │        name        │ days_since_last_use │
 │      varchar       │        int64        │
 ├────────────────────┼─────────────────────┤
-│ Bash               │                   0 │
-│ C++                │                   0 │
-│ Docker             │                   0 │
+│ CSS                │                   0 │
 │ Git                │                   0 │
+│ HTML               │                   0 │
+│ Javascript         │                   0 │
+│ Typst              │                   0 │
 │ Visual Studio Code │                   0 │
-│ Typst              │                   3 │
-│ CSS                │                   4 │
-│ Javascript         │                   4 │
-│ Markdown           │                   4 │
-│ Tailwind           │                   4 │
-│ Typescript         │                   4 │
-│ Python             │                   5 │
-│ Github Actions     │                   8 │
-│ HTML               │                   8 │
-│ Next.js            │                   8 │
-│ SQL                │                   8 │
-│ Figma              │                  27 │
-│ C                  │                  48 │
-│ LaTeX              │                  54 │
-│ GIMP               │                  61 │
-│ Java               │                  67 │
-│ IntelliJ Idea      │                  68 │
-│ OCaml              │                 474 │
+│ Bash               │                   1 │
+│ C++                │                   1 │
+│ Docker             │                   1 │
+│ Markdown           │                   5 │
+│ Tailwind           │                   5 │
+│ Typescript         │                   5 │
+│ Python             │                   6 │
+│ Github Actions     │                   9 │
+│ Next.js            │                   9 │
+│ SQL                │                   9 │
+│ Figma              │                  28 │
+│ C                  │                  49 │
+│ LaTeX              │                  55 │
+│ GIMP               │                  62 │
+│ Java               │                  68 │
+│ IntelliJ Idea      │                  69 │
+│ OCaml              │                 475 │
 └────────────────────┴─────────────────────┘
   23 rows                        2 columns
 memory D .exit
 Joel-dev-IMP@github:~$ <b>date '+%Y-%m-%d %H:00'</b>
-2026-11-30 17:00
+2026-12-01 22:00
 Joel-dev-IMP@github:~$ <b>exit</b>
 </pre>
