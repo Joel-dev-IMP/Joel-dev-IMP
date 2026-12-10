@@ -53,12 +53,12 @@ memory D SELECT
 │        name        │ days_since_last_use │
 │      varchar       │        int64        │
 ├────────────────────┼─────────────────────┤
-│ C++                │                   1 │
-│ Git                │                   1 │
-│ Javascript         │                   1 │
-│ Typescript         │                   1 │
+│ C++                │                   0 │
+│ Git                │                   0 │
+│ Javascript         │                   0 │
+│ Typescript         │                   0 │
+│ Visual Studio Code │                   0 │
 │ Typst              │                   1 │
-│ Visual Studio Code │                   1 │
 │ Python             │                   3 │
 │ CSS                │                   7 │
 │ HTML               │                   7 │
@@ -80,6 +80,6 @@ memory D SELECT
   23 rows                        2 columns
 memory D .exit
 Joel-dev-IMP@github:~$ <b>date '+%Y-%m-%d %H:00'</b>
-2026-12-10 13:00
+2026-12-10 14:00
 Joel-dev-IMP@github:~$ <b>exit</b>
 </pre>
