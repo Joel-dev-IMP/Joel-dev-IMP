@@ -1,9 +1,9 @@
 #!/bin/python
-import duckdb
-
 import re
 import readline
 from pathlib import Path
+
+import duckdb
 
 
 def load_history(hist_file: Path) -> int:
@@ -73,36 +73,46 @@ def update_tools(id: str, db: duckdb.DuckDBPyConnection) -> None:
 
     ids = [int(i.strip()) for i in id.split(",")]
 
-    tool_names = db.sql("""SELECT name FROM tools_and_skills WHERE id IN ?;""",
-                        params=(ids,)).fetchall()
+    tool_names = db.sql(
+        """SELECT name FROM tools_and_skills WHERE id IN ?;""", params=(ids,)
+    ).fetchall()
     last_tool = tool_names[-1][0]
 
     if len(tool_names) > 1:
         last_tool = " and " + last_tool
 
     last_used = input(
-        f"When was your last use of {", ".join(n[0] for n in tool_names[:-1])}{last_tool}? (Defaults to now()) ")
+        f"When was your last use of {', '.join(n[0] for n in tool_names[:-1])}{last_tool}? (Defaults to now()) "
+    )
 
     if not last_used:
         last_used = "now()"
 
-    #! WARNING: THIS ALLOWS INJECTING SQL. DO NOT DO THIS IN YOUR APPLICATION UNLESS YOU HAVE A GOOD REASON TO!
-    #! I am doing this here, because I am the only input source, and I actually want to be able to inject expressions like
-    #! `now() - '4 days'::interval` or `'2026-10-13'` in order to be able to conveniently set the value of "last_used" to whatever I like
-    db.execute(f"""UPDATE tools_and_skills
+    #! WARNING: THIS ALLOWS INJECTING SQL. DO NOT DO THIS IN YOUR APPLICATION UNLESS YOU HAVE A GOOD REASON TO!  # noqa: EXE005
+    #! I am doing this here, because I am the only input source, and I actually want to be able to inject expressions like  # noqa: EXE005
+    #! `now() - '4 days'::interval` or `'2026-10-13'` in order to be able to conveniently set the value of "last_used" to whatever I like  # noqa: EXE005
+    db.execute(
+        f"""UPDATE tools_and_skills
 SET
     last_used = ({last_used})::date,
     update_count = update_count + 1
 WHERE
     id IN ?
-    AND last_used < ({last_used})::date;""", (ids,))
+    AND last_used < ({last_used})::date;""",
+        (ids,),
+    )
 
-    print(db.sql("""SELECT
+    print(
+        db.sql(
+            """SELECT
     *
 FROM
     tools_and_skills
 WHERE
-    id IN ?;""", params=(ids,)))
+    id IN ?;""",
+            params=(ids,),
+        )
+    )
 
 
 def main() -> None:
@@ -114,12 +124,16 @@ def main() -> None:
 
     print(db.sql("""SELECT * FROM tools_and_skills;"""))
     try:
-        while (id := input("Which tool(s) do you want to update? (Enter one or more comma separated digits or Q to quit) ").lower()) != "q":
+        while (
+            id := input(
+                "Which tool(s) do you want to update? (Enter one or more comma separated digits or Q to quit) "
+            ).lower()
+        ) != "q":
             update_tools(id, db)
     except EOFError:
-        print("")
+        print()
     except KeyboardInterrupt:
-        print("")
+        print()
 
     db.sql("""SELECT
     name,
@@ -134,8 +148,7 @@ ORDER BY
 
     new_history_length = readline.get_current_history_length()
     readline.set_history_length(100)
-    readline.append_history_file(
-        new_history_length - initial_history_length, HIST_FILE)
+    readline.append_history_file(new_history_length - initial_history_length, HIST_FILE)
 
 
 if __name__ == "__main__":
