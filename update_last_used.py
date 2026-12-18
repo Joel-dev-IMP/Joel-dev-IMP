@@ -41,7 +41,7 @@ def load_history(hist_file: Path) -> int:
 
 def load_tools_and_skills(db: duckdb.DuckDBPyConnection) -> None:
     db.sql("""CREATE TABLE tools_and_skills (
-    id INTEGER NOT NULL,
+    id INTEGER UNIQUE NOT NULL,
     name VARCHAR PRIMARY KEY,
     category VARCHAR NOT NULL,
     last_used DATE NOT NULL,
@@ -63,6 +63,19 @@ FROM
 ORDER BY
     category,
     name;
+""")
+
+    db.sql("""CREATE TABLE dependent_updates (
+    update_of VARCHAR REFERENCES tools_and_skills (name),
+    triggers_update VARCHAR REFERENCES tools_and_skills (name),
+    PRIMARY KEY (update_of, triggers_update)
+);""")
+
+    db.sql("""INSERT INTO
+    dependent_updates (update_of, triggers_update)
+VALUES
+    ('Typescript', 'Javascript'),
+    ('Next.js', 'Typescript');
 """)
 
 
@@ -88,6 +101,35 @@ def update_tools(id: str, db: duckdb.DuckDBPyConnection) -> None:
     if not last_used:
         last_used = "now()"
 
+    names = db.execute(
+        """WITH RECURSIVE
+    updates (tool) AS (
+        SELECT
+            name
+        FROM
+            tools_and_skills
+        WHERE
+            id IN ?
+        UNION ALL
+        SELECT
+            triggers_update
+        FROM
+            dependent_updates
+        WHERE
+            update_of IN (
+                SELECT
+                    *
+                FROM
+                    updates
+            )
+    )
+SELECT
+    *
+FROM
+    updates;""",
+        (ids,),
+    ).fetchall()
+
     #! WARNING: THIS ALLOWS INJECTING SQL. DO NOT DO THIS IN YOUR APPLICATION UNLESS YOU HAVE A GOOD REASON TO!  # noqa: EXE005
     #! I am doing this here, because I am the only input source, and I actually want to be able to inject expressions like  # noqa: EXE005
     #! `now() - '4 days'::interval` or `'2026-10-13'` in order to be able to conveniently set the value of "last_used" to whatever I like  # noqa: EXE005
@@ -97,9 +139,9 @@ SET
     last_used = ({last_used})::date,
     update_count = update_count + 1
 WHERE
-    id IN ?
+    name IN ?
     AND last_used < ({last_used})::date;""",
-        (ids,),
+        ([n[0] for n in names],),
     )
 
     print(
@@ -109,8 +151,8 @@ WHERE
 FROM
     tools_and_skills
 WHERE
-    id IN ?;""",
-            params=(ids,),
+    name IN ?;""",
+            params=([n[0] for n in names],),
         )
     )
 
